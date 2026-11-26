@@ -14,9 +14,9 @@ All units are provided in the HEP System of Units as defined below.
 In HEP the System of Units consists of the basic units originally defined by
 the [CLHEP]_ project:
 
-    ===================   ================== ====
-    Quantity              Name               Unit
-    ===================   ================== ====
+    ===================   ================== ======
+    Quantity              Name               Symbol
+    ===================   ================== ======
     Length                millimeter         mm
     Time                  nanosecond         ns
     Energy                Mega electron Volt MeV
@@ -26,13 +26,13 @@ the [CLHEP]_ project:
     Luminous intensity    candela            cd
     Plane angle           radian             rad
     Solid angle           steradian          sr
-    ===================   ================== ====
+    ===================   ================== ======
 
-It is largely based on the international system of units ([SI]_)
+It is largely based on the International System of Units ([SI]_)
 
-    ===================   ========   ====
-    Quantity              Name       Unit
-    ===================   ========   ====
+    ===================   ========   ======
+    Quantity              Name       Symbol
+    ===================   ========   ======
     Length                meter      m
     Time                  second     s
     Mass                  kilogram   kg
@@ -40,7 +40,7 @@ It is largely based on the international system of units ([SI]_)
     Temperature           kelvin     K
     Amount of substance   mole       mol
     Luminous intensity    candela    cd
-    ===================   ========   ====
+    ===================   ========   ======
 
 but augments it with handy definitions, changing the basic length and time
 units.
@@ -73,7 +73,10 @@ from . import prefixes as _pre
 # --------------------------------------------------------------------
 # Units of length
 # ---------------
+# Base unit
 millimeter = 1.0
+
+# Derived units - area and volume
 millimeter2 = millimeter * millimeter
 millimeter3 = millimeter * millimeter * millimeter
 
@@ -145,6 +148,7 @@ invab = 1.0 / attobarn
 # --------------------------------------------------------------------
 # Units of time
 # --------------------------------------------------------------------
+# Base unit
 nanosecond = 1.0
 
 ns = nanosecond
@@ -193,6 +197,7 @@ THz = terahertz
 # --------------------------------------------------------------------
 # Units of energy
 # --------------------------------------------------------------------
+# Base unit
 megaelectronvolt = 1.0
 
 electronvolt = _pre.micro * megaelectronvolt
@@ -220,37 +225,42 @@ eV2 = electronvolt2
 # --------------------------------------------------------------------
 # Units of electric charge
 # --------------------------------------------------------------------
+# Base unit
 eplus = 1.0  # positron charge
 
 # --------------------------------------------------------------------
 # Units of temperature
 # --------------------------------------------------------------------
-kelvin = 1.0
+# Base unit
+K = 1.0
 
-K = kelvin
+kelvin = K
 
 # --------------------------------------------------------------------
 # Units of amount of substance
 # --------------------------------------------------------------------
-mole = 1.0
+# Base unit
+mol = 1.0
 
-mol = mole
+mole = mol
 
 # --------------------------------------------------------------------
 # Units of luminous intensity
 # --------------------------------------------------------------------
-candela = 1.0
+# Base unit
+cd = 1.0
 
-cd = candela
+candela = cd
 
 # --------------------------------------------------------------------
 # Units of angles
 # --------------------------------------------------------------------
-radian = 1.0  # plane angle
-steradian = 1.0  # solid angle
+# Base units
+rad = 1.0  # plane angle
+sr = 1.0  # solid angle
 
-rad = radian
-sr = steradian
+radian = rad
+steradian = sr
 
 milliradian = _pre.milli * radian
 mrad = milliradian
