@@ -15,6 +15,14 @@ There are 2 types of prefixes:
 """
 
 __all__ = (
+    "Ei",
+    "Gi",
+    "Ki",
+    "Mi",
+    "Pi",
+    "Ti",
+    "Yi",
+    "Zi",
     "atto",
     "centi",
     "deca",
@@ -90,6 +98,16 @@ pebi = 2.0**50
 exbi = 2.0**60
 zebi = 2.0**70
 yobi = 2.0**80
+
+Ki = kibi
+Mi = mebi
+Gi = gibi
+Ti = tebi
+Pi = pebi
+Ei = exbi
+Zi = zebi
+Yi = yobi
+
 
 # -----------------------------------------------------------------------------
 # Miscellaneous prefixes
