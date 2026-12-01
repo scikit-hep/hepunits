@@ -6,17 +6,17 @@ Units in the HEP system of units
 
 This module `hepunits.units` contains 2 submodules for:
 
-  * Basic physical units and derived units (`hepunits.units.units`).
+  * Base physical units and derived units (`hepunits.units.units`).
   * Commonly-used unit prefixes (`hepunits.units.prefixes`).
 
 All units are provided in the HEP System of Units as defined below.
 
-In HEP the System of Units consists of the basic units originally defined by
+In HEP the System of Units consists of the base units originally defined by
 the [CLHEP]_ project:
 
-    ===================   ================== ====
-    Quantity              Name               Unit
-    ===================   ================== ====
+    ===================   ================== ======
+    Quantity              Name               Symbol
+    ===================   ================== ======
     Length                millimeter         mm
     Time                  nanosecond         ns
     Energy                Mega electron Volt MeV
@@ -26,13 +26,13 @@ the [CLHEP]_ project:
     Luminous intensity    candela            cd
     Plane angle           radian             rad
     Solid angle           steradian          sr
-    ===================   ================== ====
+    ===================   ================== ======
 
-It is largely based on the international system of units ([SI]_)
+It is largely based on the International System of Units ([SI]_)
 
-    ===================   ========   ====
-    Quantity              Name       Unit
-    ===================   ========   ====
+    ===================   ========   ======
+    Quantity              Name       Symbol
+    ===================   ========   ======
     Length                meter      m
     Time                  second     s
     Mass                  kilogram   kg
@@ -40,10 +40,14 @@ It is largely based on the international system of units ([SI]_)
     Temperature           kelvin     K
     Amount of substance   mole       mol
     Luminous intensity    candela    cd
-    ===================   ========   ====
+    ===================   ========   ======
 
 but augments it with handy definitions, changing the basic length and time
 units.
+
+Derived units are units that can be expressed in terms of base units
+by means of multiplication and/or division.
+Some derived units have historically been given special names and symbols.
 
 Typical use cases::
 
@@ -73,11 +77,15 @@ from . import prefixes as _pre
 # --------------------------------------------------------------------
 # Units of length
 # ---------------
-millimeter = 1.0
+# Base unit
+mm = 1.0  # millimeter
+
+millimeter = mm
+
+# Derived units - area and volume
 millimeter2 = millimeter * millimeter
 millimeter3 = millimeter * millimeter * millimeter
 
-mm = millimeter
 mm2 = millimeter2
 mm3 = millimeter3
 
@@ -119,6 +127,7 @@ fm = femtometer
 fm2 = femtometer * femtometer
 fm3 = femtometer * femtometer * femtometer
 
+# Derived units - cross section
 barn = 1.0e-28 * meter2
 
 millibarn = _pre.milli * barn
@@ -135,6 +144,7 @@ pb = picobarn
 fb = femtobarn
 ab = attobarn
 
+# Derived units - particle accelerator integrated luminosity
 invmb = 1.0 / millibarn
 invub = 1.0 / microbarn
 invnb = 1.0 / nanobarn
@@ -145,9 +155,10 @@ invab = 1.0 / attobarn
 # --------------------------------------------------------------------
 # Units of time
 # --------------------------------------------------------------------
-nanosecond = 1.0
+# Base unit
+ns = 1.0  # nanosecond
 
-ns = nanosecond
+nanosecond = ns
 
 second = _pre.giga * nanosecond
 millisecond = _pre.milli * second
@@ -167,23 +178,25 @@ fs = femtosecond
 zs = zeptosecond
 ys = yoctosecond
 
-minute = 60 * second
-hour = 60 * minute
-day = 24 * hour
+# Derived units - time
+minute = 60.0 * second
+hour = 60.0 * minute
+day = 24.0 * hour
 year = 365.25 * day
 
 h = hour
 d = day
 y = year
 
-hertz = 1.0 / second
+# Derived units - frequency (hertz)
+Hz = 1.0 / second  # SI derived unit: s^-1
+
+hertz = Hz
 
 kilohertz = _pre.kilo * hertz
 megahertz = _pre.mega * hertz
 gigahertz = _pre.giga * hertz
 terahertz = _pre.tera * hertz
-
-Hz = hertz
 
 kHz = kilohertz
 MHz = megahertz
@@ -193,7 +206,10 @@ THz = terahertz
 # --------------------------------------------------------------------
 # Units of energy
 # --------------------------------------------------------------------
-megaelectronvolt = 1.0
+# Base unit
+MeV = 1.0  # megaelectronvolt
+
+megaelectronvolt = MeV
 
 electronvolt = _pre.micro * megaelectronvolt
 
@@ -209,7 +225,6 @@ EeV = exaelectronvolt
 PeV = petaelectronvolt
 TeV = teraelectronvolt
 GeV = gigaelectronvolt
-MeV = megaelectronvolt
 keV = kiloelectronvolt
 eV = electronvolt
 
@@ -220,80 +235,64 @@ eV2 = electronvolt2
 # --------------------------------------------------------------------
 # Units of electric charge
 # --------------------------------------------------------------------
-eplus = 1.0  # positron charge
+# Base unit - positron charge
+eplus = 1.0
+
+# Positron charge, value in units of C
+e_SI = 1.602176634e-19  # exact value, taken from CODATA 2022
 
 # --------------------------------------------------------------------
 # Units of temperature
 # --------------------------------------------------------------------
-kelvin = 1.0
+# Base unit
+K = 1.0  # kelvin
 
-K = kelvin
+kelvin = K
 
 # --------------------------------------------------------------------
 # Units of amount of substance
 # --------------------------------------------------------------------
-mole = 1.0
+# Base unit
+mol = 1.0
 
-mol = mole
+mole = mol
 
 # --------------------------------------------------------------------
 # Units of luminous intensity
 # --------------------------------------------------------------------
-candela = 1.0
+# Base unit
+cd = 1.0  # candela
 
-cd = candela
+candela = cd
 
 # --------------------------------------------------------------------
 # Units of angles
 # --------------------------------------------------------------------
-radian = 1.0  # plane angle
-steradian = 1.0  # solid angle
+# Base units
+rad = 1.0  # plane angle
+sr = 1.0  # solid angle
 
-rad = radian
-sr = steradian
+radian = rad
+steradian = sr
 
-milliradian = _pre.milli * radian
-mrad = milliradian
+mrad = _pre.milli * rad
+milliradian = mrad
 
-degree = (_pi / 180.0) * radian
+degree = (_pi / 180.0) * rad
 
 deg = degree
 
 # --------------------------------------------------------------------
-# Derived units
+# Derived units of energy
 # --------------------------------------------------------------------
+# Energy (joule)
+J = eV / e_SI  # joule = 6.24151e+12 * MeV
 
-# Positron charge
-e_SI = 1.602176634e-19  # exact value, taken from PDG 2022
-
-
-# Electric charge
-# --------------------------------------------------------------------
-coulomb = eplus / e_SI
-
-C = coulomb
-
-# Electric current
-ampere = coulomb / second
-
-milliampere = _pre.milli * ampere
-microampere = _pre.micro * ampere
-nanoampere = _pre.nano * ampere
-
-A = ampere
-
-mA = milliampere
-uA = microampere
-nA = nanoampere
-
-# Energy
-joule = electronvolt / e_SI  # joule = 6.24151e+12 * MeV
+joule = J
 
 gigajoule = _pre.giga * joule
 megajoule = _pre.mega * joule
 kilojoule = _pre.kilo * joule
-
-J = joule
 
 GJ = gigajoule
 MJ = megajoule
@@ -301,27 +300,27 @@ kJ = kilojoule
 
 erg = 1.0e-7 * joule
 
-# Power
-watt = joule / second
+# Power (watt)
+W = J / s  # joule / second
+
+watt = W
 
 gigawatt = _pre.giga * watt
 megawatt = _pre.mega * watt
 kilowatt = _pre.kilo * watt
 
-W = watt
-
 GW = gigawatt
 MW = megawatt
 kW = kilowatt
 
-# Force
-newton = joule / meter
+# Force (newton)
+N = joule / meter  # SI derived unit: m * kg * s^-2
 
-N = newton
+newton = N
 
 dyne = 1.0e-5 * newton
 
-# Pressure
+# Pressure (pascal)
 pascal = newton / meter2
 
 Pa = pascal
@@ -352,6 +351,28 @@ g = gram
 mg = milligram
 rg = rontogram
 
+# --------------------------------------------------------------------
+# Derived units for electricity
+# --------------------------------------------------------------------
+
+# Electric charge (coulomb)
+C = eplus / e_SI
+
+coulomb = C
+
+# Electric current (ampere)
+A = C / s  # coulomb / second
+
+ampere = A
+
+milliampere = _pre.milli * ampere
+microampere = _pre.micro * ampere
+nanoampere = _pre.nano * ampere
+
+mA = milliampere
+uA = microampere
+nA = nanoampere
+
 # Electric potential
 megavolt = megaelectronvolt / eplus
 volt = _pre.micro * megavolt
@@ -361,32 +382,33 @@ MV = megavolt
 kV = kilovolt
 V = volt
 
-# Electric capacitance
-farad = coulomb / volt
+# Electric capacitance (farad)
+F = C / V  # coulomb / volt
+
+farad = F
 
 millifarad = _pre.milli * farad
 microfarad = _pre.micro * farad
 nanofarad = _pre.nano * farad
 picofarad = _pre.pico * farad
 
-F = farad
 mF = millifarad
 uF = microfarad
 nF = nanofarad
 pF = picofarad
 
-# Electric resistance
-ohm = volt / ampere
+# Electric resistance (ohm)
+ohm = V / A  # volt / ampere
 
-# Electric conductance
-siemens = 1.0 / ohm
+# Electric conductance (siemens)
+S = 1.0 / ohm
 
-S = siemens
+siemens = S
 
-# Magnetic Field
-tesla = volt * second / meter2
+# Magnetic Field (tesla)
+T = volt * second / meter2
 
-T = tesla
+tesla = T
 
 gauss = 1.0e-4 * tesla
 
@@ -397,30 +419,30 @@ Gs = gauss
 kG = kilogauss
 kGs = kilogauss
 
-# Magnetic Flux
-weber = volt * second
+# Magnetic Flux (weber)
+Wb = V * s  # volt * second
+
+weber = Wb
 
 milliweber = _pre.milli * weber
 microweber = _pre.micro * weber
 nanoweber = _pre.nano * weber
 
-Wb = weber
-
 mWb = milliweber
 uWb = microweber
 nWb = nanoweber
 
-maxwell = 1.0e-8 * weber
+Mx = 1.0e-8 * weber
 
-Mx = maxwell
+maxwell = Mx
 
-# Inductance
-henry = weber / ampere
+# Inductance (henry)
+H = Wb / A  # weber / ampere
 
-H = henry
+henry = H
 
 # --------------------------------------------------------------------
-# Units derived from luminous intensity
+# Units derived from luminous intensity (in candela)
 # --------------------------------------------------------------------
 
 # Luminous flux
@@ -434,17 +456,17 @@ lux = lumen / meter2
 lx = lux
 
 # --------------------------------------------------------------------
-# Units for radiation
+# Derived units for radiation
 # --------------------------------------------------------------------
 
-# Activity
-becquerel = 1.0 / second
+# Activity (becquerel)
+Bq = 1.0 / second  # SI derived unit: s^-1
+
+becquerel = Bq
 
 kilobecquerel = _pre.kilo * becquerel
 megabecquerel = _pre.mega * becquerel
 gigabecquerel = _pre.giga * becquerel
-
-Bq = becquerel
 
 kBq = kilobecquerel
 MBq = megabecquerel
@@ -462,25 +484,25 @@ mCi = millicurie
 uCi = microcurie
 nCi = nanocurie
 
-# Absorbed dose
-gray = joule / kilogram
+# Absorbed dose (gray)
+Gy = J / kg  # SI derived unit: joule / kilogram = m^2 / s^2
+
+gray = Gy
 
 megagray = _pre.mega * gray
 kilogray = _pre.kilo * gray
 milligray = _pre.milli * gray
 microgray = _pre.micro * gray
 
-Gy = gray
-
 MGy = megagray
 kGy = kilogray
 mGy = milligray
 uGy = microgray
 
-# Dose equivalent
-sievert = joule / kilogram
+# Dose equivalent (sievert)
+Sv = J / kg  # SI derived unit: joule / kilogram = m^2 / s^2
 
-Sv = sievert
+sievert = Sv
 
 __all__ = (
     "GJ",

@@ -7,12 +7,12 @@
 
 
 ``hepunits`` collects the most commonly used units and constants in the
-HEP System of Units, as derived from the basic units originally defined by the `CLHEP`_ project,
+HEP System of Units, as derived from the base units originally defined by the `CLHEP`_ project,
 which are *not* the same as the SI system of units:
 
-    ===================   ================== ====
-    Quantity              Name               Unit
-    ===================   ================== ====
+    ===================   ================== ======
+    Quantity              Name               Symbol
+    ===================   ================== ======
     Length                millimeter         mm
     Time                  nanosecond         ns
     Energy                Mega electron Volt MeV
@@ -22,14 +22,14 @@ which are *not* the same as the SI system of units:
     Luminous intensity    candela            cd
     Plane angle           radian             rad
     Solid angle           steradian          sr
-    ===================   ================== ====
+    ===================   ================== ======
 
 
-It is largely based on the international system of units (`SI`_)
+It is largely based on the International System of Units (`SI`_)
 
-    ===================   ========   ====
-    Quantity              Name       Unit
-    ===================   ========   ====
+    ===================   ========   ======
+    Quantity              Name       Symbol
+    ===================   ========   ======
     Length                meter      m
     Time                  second     s
     Mass                  kilogram   kg
@@ -37,7 +37,7 @@ It is largely based on the international system of units (`SI`_)
     Temperature           kelvin     K
     Amount of substance   mole       mol
     Luminous intensity    candela    cd
-    ===================   ========   ====
+    ===================   ========   ======
 
 but augments it with handy definitions, changing the basic length and time units.
 

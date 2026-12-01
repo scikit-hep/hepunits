@@ -1,6 +1,6 @@
 # Licensed under a 3-clause BSD style license, see LICENSE.
 """
-Conversion routines between CLHEP, the HEP System of Units, and Pint units.
+Conversion routines between the HEP System of Units (CLHEP) and Pint units.
 
 CLHEP adopts the approach where all the quantities are stored in the base unit
 system, effectively dimensionless. Pint offers to store both the magnitude and
