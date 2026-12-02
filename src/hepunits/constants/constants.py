@@ -8,8 +8,19 @@ This module `hepunits.constants` contains 2 sorts of constants:
   * Physical constants.
   * Common and/or handy constants.
 
-All constants are computed in the HEP System of Units
+All physical constants are computed in the HEP System of Units
 as defined in the `hepunits.units` module.
+They are defined as exact, with values taken from CODATA 2022 ([CODATA2022]_),
+adopted by the PDG ([PDG2026]_):
+
+  * Avogadro constant
+  * Boltzmann constant
+  * Elementary charge (e_SI, defined in `hepunits.units` module)
+  * Planck constant
+  * Speed of light in vacuum
+  * Standard acceleration of gravity
+  * Standard atmosphere (atm, defined in `hepunits.units` module)
+  * Standard-state pressure
 
 Typical use case::
 
@@ -22,6 +33,10 @@ Typical use case::
     >>> print(ctau_Bs / micrometer)  # result in micrometers
     449.688687
 
+**References**
+
+.. [CODATA2022] https://physics.nist.gov/Constants.
+.. [PDG2026] https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf.
 """
 
 # -----------------------------------------------------------------------------
@@ -30,31 +45,34 @@ Typical use case::
 
 from math import pi
 
-from ..units.units import e_SI, electronvolt, eplus, joule, kelvin, m, mole, s
+from ..units.units import J, K, Pa, e_SI, eplus, eV, m, mol, s
 
 __all__ = (
     "Avogadro",
+    "J",
+    "K",
+    "Pa",
     "c_light",
     "c_light_sq",
+    "eV",
     "e_SI",
     "e_sq",
-    "electronvolt",
     "eminus",
     "eplus",
+    "g_gravity",
     "h_Planck",
     "half_pi",
     "hbar",
     "hbar_Planck",
     "hbarc",
     "hbarc_sq",
-    "joule",
     "k_Boltzmann",
-    "kelvin",
     "m",
-    "mole",
+    "mol",
     "pi",
     "pi_sq",
     "s",
+    "ssp",
     "two_pi",
 )
 
@@ -71,7 +89,7 @@ pi_sq = pi * pi
 # Physical constants
 # -----------------------------------------------------------------------------
 
-# Speed of light in vacuum (exact value, taken from PDG 2022)
+# Speed of light in vacuum
 c_light = 299792458 * m / s
 c_light_sq = c_light * c_light
 
@@ -79,14 +97,14 @@ c_light_sq = c_light * c_light
 eminus = -eplus  # electron charge
 e_sq = eplus * eplus
 
-# Avogadro constant (exact value, taken from PDG 2022)
-Avogadro = 6.02214076e23 / mole
+# Avogadro constant
+Avogadro = 6.02214076e23 / mol
 
-# Planck constant (exact value, taken from PDG 2022)
-# h_Planck = 6.62607015e-34 * joule * s
-# Simplify the units to avoid floating errors, using joule = electronvolt / e_SI,
-# noticing also that electronvolt * s = 1000.0 to rearrange
-h_Planck = 6.62607015e-34 * electronvolt * s / e_SI
+# Planck constant
+# h_Planck = 6.62607015e-34 * J * s
+# Simplify the units to avoid floating errors, using J = eV / e_SI,
+# noticing also that eV * s = 1000.0 to rearrange
+h_Planck = 6.62607015e-34 * eV * s / e_SI
 
 hbar_Planck = h_Planck / two_pi
 hbar = hbar_Planck
@@ -95,8 +113,14 @@ hbarc = hbar_Planck * c_light
 
 hbarc_sq = hbarc * hbarc
 
-# Boltzmann constant (exact value, taken from PDG 2022)
-k_Boltzmann = 1.380649e-23 * joule / kelvin
+# Boltzmann constant
+k_Boltzmann = 1.380649e-23 * J / K
+
+# Standard acceleration of gravity
+g_gravity = 9.80665 * m / s**2
+
+# Standard-state pressure
+ssp = 1.0e5 * Pa  # = 1 bar
 
 
 def __dir__() -> list[str]:

@@ -137,6 +137,7 @@ picobarn = _pre.pico * barn
 femtobarn = _pre.femto * barn
 attobarn = _pre.atto * barn
 
+b = barn
 mb = millibarn
 ub = microbarn
 nb = nanobarn
@@ -331,9 +332,9 @@ millibar = _pre.milli * bar
 
 mbar = millibar
 
-atmosphere = 101325.0 * pascal
+atm = 101325.0 * Pa
 
-atm = atmosphere
+atmosphere = atm
 
 # Mass [E][T^2][L^-2]
 kilogram = joule * second * second / meter2
@@ -552,6 +553,7 @@ __all__ = (
     "atmosphere",
     "attobarn",
     "attosecond",
+    "b",
     "bar",
     "barn",
     "becquerel",
