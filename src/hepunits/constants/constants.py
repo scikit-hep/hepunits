@@ -45,15 +45,17 @@ Typical use case::
 
 from math import pi
 
-from ..units.units import e_SI, eV, eplus, J, K, Pa, m, mol, s
+from ..units.units import J, K, Pa, e_SI, eplus, eV, m, mol, s
 
 __all__ = (
     "Avogadro",
+    "J",
+    "K",
     "c_light",
     "c_light_sq",
+    "eV",
     "e_SI",
     "e_sq",
-    "eV",
     "eminus",
     "eplus",
     "g_gravity",
@@ -63,9 +65,7 @@ __all__ = (
     "hbar_Planck",
     "hbarc",
     "hbarc_sq",
-    "J",
     "k_Boltzmann",
-    "K",
     "m",
     "mol",
     "pi",
@@ -120,6 +120,7 @@ g_gravity = 9.80665 * m / s**2
 
 # Standard-state pressure
 ssp = 1.0e5 * Pa  # = 1 bar
+
 
 def __dir__() -> list[str]:
     return list(__all__)
