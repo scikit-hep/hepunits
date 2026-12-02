@@ -51,6 +51,7 @@ __all__ = (
     "Avogadro",
     "J",
     "K",
+    "Pa",
     "c_light",
     "c_light_sq",
     "eV",

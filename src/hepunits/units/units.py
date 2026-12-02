@@ -553,6 +553,7 @@ __all__ = (
     "atmosphere",
     "attobarn",
     "attosecond",
+    "b",
     "bar",
     "barn",
     "becquerel",
