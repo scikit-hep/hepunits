@@ -10,6 +10,7 @@ from .constants import (
     electronvolt,
     eminus,
     eplus,
+    g_gravity,
     h_Planck,
     half_pi,
     hbar,
@@ -24,6 +25,7 @@ from .constants import (
     pi,
     pi_sq,
     s,
+    ssp,
     two_pi,
 )
 
@@ -37,6 +39,7 @@ __all__ = (
     "electronvolt",
     "eminus",
     "eplus",
+    "g_gravity",
     "h_Planck",
     "half_pi",
     "hbar",
@@ -51,6 +54,7 @@ __all__ = (
     "pi",
     "pi_sq",
     "s",
+    "ssp",
     "two_pi",
 )
 
