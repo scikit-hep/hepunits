@@ -24,8 +24,7 @@ which are *not* the same as the SI system of units:
     Solid angle           steradian          sr
     ===================   ================== ======
 
-
-It is largely based on the International System of Units (`SI`_)
+The HEP System of Units is largely based on the International System of Units (`SI`_)
 
     ===================   ========   ======
     Quantity              Name       Symbol
@@ -43,11 +42,14 @@ but augments it with handy definitions, changing the basic length and time units
 
 This HEP system of units is in use in many software libraries such as GEANT4 and Gaudi.
 
-Note that many units are now *exact*, such as the speed of light in vacuum.
-The package is in agreement with the values in the 2020 Particle Data Group review.
+The versions 2.* of the package take the values of all defined constants, which are *exact*,
+from `CODATA 2022`_, These constant values have been adopted by the Particle Data Group
+for the 2026 edition (`PDG 2026`_).
 
 .. _CLHEP: http://proj-clhep.web.cern.ch/proj-clhep/
 .. _SI: http://www.physics.nist.gov/cuu/Units/index.html
+.. _CODATA 2022: https://physics.nist.gov/Constants
+.. _PDG 2026: https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf
 
 
 Installation
