@@ -111,7 +111,7 @@ from .units.units import (
     atm,
     atmosphere,
     attobarn,
-    attosecond,¨
+    attosecond,
     b,
     bar,
     barn,
