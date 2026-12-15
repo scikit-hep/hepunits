@@ -505,6 +505,12 @@ Sv = J / kg  # SI derived unit: joule / kilogram = m^2 / s^2
 
 sievert = Sv
 
+millisievert = _pre.milli * sievert
+microsievert = _pre.micro * sievert
+
+mSv = millisievert
+uSv = microsievert
+
 __all__ = (
     "GJ",
     "GW",
@@ -647,6 +653,7 @@ __all__ = (
     "mCi",
     "mF",
     "mGy",
+    "mSv",
     "mWb",
     "maxwell",
     "mb",
@@ -670,6 +677,7 @@ __all__ = (
     "micrometer",
     "micron",
     "microsecond",
+    "microsievert",
     "microweber",
     "milliampere",
     "millibar",
@@ -683,6 +691,7 @@ __all__ = (
     "millimeter3",
     "milliradian",
     "millisecond",
+    "millisievert",
     "milliweber",
     "minute",
     "mm",
@@ -734,6 +743,7 @@ __all__ = (
     "uCi",
     "uF",
     "uGy",
+    "uSv",
     "uWb",
     "ub",
     "us",
