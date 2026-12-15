@@ -44,10 +44,6 @@ def test_pint_roundtrip():
         (1 * ureg.tesla).m, rel=1e-15
     )
 
-
-def test_temperature_substance_luminosity():
-    ureg = pint.UnitRegistry()
-
     assert to_clhep(300 * ureg.kelvin) == approx(300 * hepunits.kelvin)
     assert to_clhep(2 * ureg.mol) == approx(2 * hepunits.mol)
     assert to_clhep(ureg.candela) == approx(hepunits.candela)
