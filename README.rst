@@ -144,7 +144,13 @@ Pint integration
 The package can interoperate with `Pint`_, which provides a more full-featured units
 and quantities system. Pint is an optional dependency of ``hepunits``.
 When Pint is installed, ``hepunits`` units and constants can be used to create Pint
-quantities, and Pint quantities can be converted to ``hepunits`` units, as shown below.
+quantities, and Pint quantities can be converted to ``hepunits`` units.
+Conversions support all seven SI base dimensions: length, mass, time, electric
+current, temperature, amount of substance, and luminous intensity.
+
+``to_clhep`` takes a Pint quantity or unit and returns its numeric magnitude in
+CLHEP base units. ``from_clhep`` takes a CLHEP magnitude and returns a Pint
+quantity in the requested unit.
 
 .. code-block:: pycon
 
@@ -161,6 +167,20 @@ quantities, and Pint quantities can be converted to ``hepunits`` units, as shown
     <Quantity(299792458.0, 'meter / second')>
     >>> from_clhep(hepunits.c_light, ureg.fathom / ureg.fortnight)
     <Quantity(1.98287528e+14, 'fathom / fortnight')>
+
+A few more examples: round-trip a temperature in kelvin, or compare the CLHEP
+magnitudes for moles and lux with the corresponding ``hepunits`` values:
+
+.. code-block:: pycon
+
+    >>> from math import isclose
+    >>> temperature = 300 * ureg.kelvin
+    >>> from_clhep(to_clhep(temperature), ureg.kelvin) == temperature
+    True
+    >>> isclose(to_clhep(2 * ureg.mol), 2 * hepunits.mol)
+    True
+    >>> isclose(to_clhep(3 * ureg.lux), 3 * hepunits.lux)
+    True
 
 .. _Pint: https://pint.readthedocs.io/
 

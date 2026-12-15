@@ -14,14 +14,19 @@ from hepunits.pint import from_clhep, to_clhep
 def test_pint_constants():
     ureg = pint.UnitRegistry()
 
-    # These three constants set the relationship between mass, length, time, and charge
-    # TODO: check all 7 SI defining constants (hence also supporting more unit conversions)
+    # The 7 SI defining constants fix the relationship between all base units
     pint_c = to_clhep(1 * ureg.speed_of_light)
     assert pint_c == approx(hepunits.c_light, rel=1e-15)
     pint_h = to_clhep(1 * ureg.planck_constant)
     assert pint_h == approx(hepunits.h_Planck, rel=1e-15)
     pint_e = to_clhep(1 * ureg.elementary_charge)
     assert pint_e == approx(1.0, rel=1e-15)
+    pint_k = to_clhep(1 * ureg.boltzmann_constant)
+    assert pint_k == approx(hepunits.k_Boltzmann, rel=1e-15)
+    pint_NA = to_clhep(1 * ureg.avogadro_constant)
+    assert pint_NA == approx(hepunits.Avogadro, rel=1e-15)
+    pint_Kcd = to_clhep(683 * ureg.lumen / ureg.watt)
+    assert pint_Kcd == approx(683 * hepunits.lumen / hepunits.watt, rel=1e-15)
 
 
 def test_pint_roundtrip():
@@ -39,11 +44,21 @@ def test_pint_roundtrip():
         (1 * ureg.tesla).m, rel=1e-15
     )
 
+    assert to_clhep(300 * ureg.kelvin) == approx(300 * hepunits.kelvin)
+    assert to_clhep(2 * ureg.mol) == approx(2 * hepunits.mol)
+    assert to_clhep(ureg.candela) == approx(hepunits.candela)
+    assert to_clhep(3 * ureg.lux) == approx(3 * hepunits.lux)
+    assert to_clhep(1 * ureg.molar_gas_constant) == approx(
+        hepunits.k_Boltzmann * hepunits.Avogadro, rel=1e-15
+    )
+    assert from_clhep(300 * hepunits.kelvin, ureg.kelvin).m == approx(300.0)
+
 
 def test_unsupported_dimension():
     ureg = pint.UnitRegistry()
+    ureg.define("widget = [widgets]")
     with pytest.raises(ValueError, match="Unsupported dimension"):
-        to_clhep(1 * ureg.kelvin)
+        to_clhep(1 * ureg.widget)
 
 
 def test_consistent_registry():

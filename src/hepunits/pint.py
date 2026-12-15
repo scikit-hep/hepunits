@@ -17,12 +17,14 @@ except ImportError as exc:  # pragma: no cover
     msg = "Pint is required to use hepunits.pint."
     raise ImportError(msg) from exc
 
-# TODO: support more unit conversions
 _clhep_base_units = {
     "[length]": "millimeter",
     "[time]": "nanosecond",
     "[mass]": "MeV * millimeter**-2 * nanosecond**2",
     "[current]": "elementary_charge / nanosecond",
+    "[temperature]": "kelvin",
+    "[substance]": "mole",
+    "[luminosity]": "candela",
 }
 
 
