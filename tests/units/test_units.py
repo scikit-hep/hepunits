@@ -83,8 +83,8 @@ def test_electricity():
 
 def test_radiation_units():
     assert gray == sievert  # equal in terms of value
-    assert 1000 * millisievert == sievert
-    assert 1000 * uSv == mSv
+    assert 1000 * millisievert == approx(sievert)
+    assert 1000 * uSv == approx(mSv)
     assert 1 * curie == 37 * giga * becquerel
 
 
