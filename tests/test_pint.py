@@ -3,6 +3,9 @@
 Tests for the hepunits.pint module.
 """
 
+from decimal import Decimal
+from fractions import Fraction
+
 import pint
 import pytest
 from pytest import approx
@@ -59,6 +62,22 @@ def test_unsupported_dimension():
     ureg.define("widget = [widgets]")
     with pytest.raises(ValueError, match="Unsupported dimension"):
         to_clhep(1 * ureg.widget)
+
+
+@pytest.mark.parametrize("number_type", [Decimal, Fraction])
+@pytest.mark.parametrize(
+    ("unit_name", "expected"),
+    [("inch", "25.4"), ("degC", "274.15"), ("millimeter", "1")],
+)
+def test_units_use_the_registry_numeric_type(number_type, unit_name, expected):
+    ureg = pint.UnitRegistry(non_int_type=number_type)
+    unit = ureg.Unit(unit_name)
+
+    magnitude = to_clhep(unit)
+
+    assert isinstance(magnitude, number_type)
+    assert magnitude == number_type(expected)
+    assert magnitude == to_clhep(ureg.Quantity(number_type(1), unit))
 
 
 def test_consistent_registry():
