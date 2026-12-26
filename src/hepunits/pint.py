@@ -54,7 +54,7 @@ def to_clhep(val: pint.Quantity | pint.Unit) -> float:
 
     Returns
     -------
-    float
+    float or registry numeric type
         The value in CLHEP base units (dimensionless).
 
     Examples
@@ -67,7 +67,11 @@ def to_clhep(val: pint.Quantity | pint.Unit) -> float:
     9.800000000000001e-15
     """
     clhep_unit = _unit_from(val)
-    q = (1.0 * val) if isinstance(val, pint.Unit) else val
+    if isinstance(val, pint.Unit):
+        registry = val._REGISTRY
+        q = registry.Quantity(registry.non_int_type(1), val)
+    else:
+        q = val
     return q.to(clhep_unit).magnitude  # type: ignore[no-any-return]
 
 
