@@ -54,6 +54,26 @@ def test_pint_roundtrip():
     assert from_clhep(300 * hepunits.kelvin, ureg.kelvin).m == approx(300.0)
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "gauss",
+        "oersted",
+        "maxwell",
+        "franklin",
+        "statcoulomb",
+        "statampere",
+        "stattesla",
+        "statvolt",
+        "statweber",
+    ],
+)
+def test_gaussian_units_are_refused(name):
+    ureg = pint.UnitRegistry()
+    with pytest.raises(ValueError, match="Unsupported fractional exponent"):
+        to_clhep(ureg.Unit(name))
+
+
 def test_unsupported_dimension():
     ureg = pint.UnitRegistry()
     ureg.define("widget = [widgets]")
