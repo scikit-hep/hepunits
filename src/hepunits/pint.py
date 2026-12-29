@@ -38,6 +38,9 @@ def _unit_from(val: pint.Quantity | pint.Unit) -> pint.Unit:
         if dim not in _clhep_base_units:
             msg = f"Unsupported dimension {dim} in {val}"
             raise ValueError(msg)
+        if exponent != int(exponent):
+            msg = f"Unsupported fractional exponent on {dim} in {val}"
+            raise ValueError(msg)
         out *= unit(_clhep_base_units[dim]) ** exponent
 
     return out  # type: ignore[return-value]
